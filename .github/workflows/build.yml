@@ -19,12 +19,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Android SDK (for d8)
-        uses: android-actions/setup-android@v3
-
-      - name: Add build-tools (d8) to PATH
+      - name: Add Android build-tools (d8) to PATH
         run: |
-          BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BUILD_TOOLS=$(ls -d "$SDK/build-tools/"* | sort -V | tail -n 1)
           echo "$BUILD_TOOLS" >> $GITHUB_PATH
 
       - name: Set up Gradle
