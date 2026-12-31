@@ -5,6 +5,7 @@ import mindustry.content.Blocks;
 import mindustry.content.Items;
 import mindustry.content.UnitTypes;
 import mindustry.type.ItemStack;
+import mindustry.type.UnitType;
 import mindustry.world.Block;
 import mindustry.world.blocks.units.Reconstructor;
 import mindustry.world.blocks.units.UnitFactory;
@@ -60,6 +61,21 @@ public class VanillaOverride {
         if (Blocks.exponentialReconstructor instanceof Reconstructor t4) {
             t4.constructTime = 60f * 25f;
             replaceConsumeItems(t4, with(Items.plastanium, 120, Items.silicon, 100));
+            for (int i = t4.upgrades.size - 1; i >= 0; i--) {
+                UnitType from = t4.upgrades.get(i)[0];
+                if (from == UnitTypes.fortress || from == UnitTypes.spiroct) {
+                    t4.upgrades.remove(i);
+                }
+            }
+        }
+
+        if (Blocks.tetrativeReconstructor instanceof Reconstructor t5) {
+            for (int i = t5.upgrades.size - 1; i >= 0; i--) {
+                UnitType from = t5.upgrades.get(i)[0];
+                if (from == UnitTypes.scepter || from == UnitTypes.arkyid || from == UnitTypes.vela) {
+                    t5.upgrades.remove(i);
+                }
+            }
         }
     }
 
