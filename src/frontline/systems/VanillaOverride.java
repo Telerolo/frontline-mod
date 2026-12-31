@@ -64,11 +64,15 @@ public class VanillaOverride {
     }
 
     private static void replaceConsumeItems(Block block, ItemStack[] newItems) {
+        ConsumeItems replacement = new ConsumeItems(newItems);
         for (int i = 0; i < block.consumers.length; i++) {
-            if (block.consumers[i] instanceof ConsumeItems) {
-                block.consumers[i] = new ConsumeItems(newItems);
-                break;
-            }
+            if (block.consumers[i] instanceof ConsumeItems) block.consumers[i] = replacement;
+        }
+        for (int i = 0; i < block.nonOptionalConsumers.length; i++) {
+            if (block.nonOptionalConsumers[i] instanceof ConsumeItems) block.nonOptionalConsumers[i] = replacement;
+        }
+        for (int i = 0; i < block.updateConsumers.length; i++) {
+            if (block.updateConsumers[i] instanceof ConsumeItems) block.updateConsumers[i] = replacement;
         }
         if (block.itemFilter != null) {
             Arrays.fill(block.itemFilter, false);

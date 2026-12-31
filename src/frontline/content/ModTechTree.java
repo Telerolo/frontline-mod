@@ -5,6 +5,7 @@ import mindustry.Vars;
 import mindustry.content.Blocks;
 import mindustry.content.TechTree;
 import mindustry.world.Block;
+import mindustry.world.blocks.defense.turrets.BaseTurret;
 import mindustry.world.blocks.defense.turrets.Turret;
 import mindustry.world.meta.BuildVisibility;
 
@@ -12,12 +13,14 @@ public class ModTechTree {
 
     public static void apply() {
         for (Block block : Vars.content.blocks()) {
-            if (block instanceof Turret turret && block != ModBlocks.mannedDuo) {
-                turret.buildVisibility = BuildVisibility.hidden;
-                turret.targetGround = false;
-                turret.targetAir = false;
-                turret.range = 0f;
-                detachFromTechTree(turret);
+            if (block instanceof BaseTurret bt && block != ModBlocks.mannedDuo) {
+                bt.buildVisibility = BuildVisibility.hidden;
+                bt.range = 0f;
+                if (bt instanceof Turret turret) {
+                    turret.targetGround = false;
+                    turret.targetAir = false;
+                }
+                detachFromTechTree(bt);
             }
         }
 
