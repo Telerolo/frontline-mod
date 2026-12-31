@@ -8,6 +8,7 @@ import frontline.content.ModTechTree;
 import frontline.content.ModUnits;
 import frontline.entities.LoSHelper;
 import frontline.systems.MapSanitizer;
+import frontline.systems.SpriteLoader;
 import frontline.systems.VanillaOverride;
 import frontline.world.TrenchBlock;
 import mindustry.Vars;
@@ -40,6 +41,7 @@ public class FrontlineMod extends Mod {
     public void init() {
         Log.info("[Frontline] Применение переопределений ванилы...");
         VanillaOverride.apply();
+        SpriteLoader.init();
         ModTechTree.apply();
     }
 }

@@ -1,4 +1,7 @@
 package frontline.world;
+import arc.Core;
+import arc.graphics.g2d.Draw;
+import arc.graphics.g2d.TextureRegion;
 
 import arc.graphics.Color;
 import arc.graphics.g2d.Draw;
@@ -93,7 +96,60 @@ public class TrenchBlock extends Block {
         }
     }
 
+    
+    public TextureRegion[] trenchRegions = new TextureRegion[6];
+
+    @Override
+    public void load() {
+        super.load();
+        for (int i = 0; i < 6; i++) {
+            trenchRegions[i] = Core.atlas.find("frontline-mod-trench-" + i, region);
+        }
+    }
+
     public class TrenchBuild extends Building {
+        @Override
+        public void draw() {
+            boolean r = tile.nearby(0) != null && tile.nearby(0).block() instanceof TrenchBlock;
+            boolean u = tile.nearby(1) != null && tile.nearby(1).block() instanceof TrenchBlock;
+            boolean l = tile.nearby(2) != null && tile.nearby(2).block() instanceof TrenchBlock;
+            boolean d = tile.nearby(3) != null && tile.nearby(3).block() instanceof TrenchBlock;
+
+            int count = (u ? 1 : 0) + (r ? 1 : 0) + (d ? 1 : 0) + (l ? 1 : 0);
+            int idx = 0;
+            float rot = 0f;
+
+            if (count == 0) {
+                idx = 0; rot = 0f;
+            } else if (count == 1) {
+                idx = 1;
+                if (u) rot = 0f;
+                else if (l) rot = 90f;
+                else if (d) rot = 180f;
+                else rot = 270f;
+            } else if (count == 2) {
+                if (u && d) { idx = 2; rot = 0f; }
+                else if (l && r) { idx = 2; rot = 90f; }
+                else {
+                    idx = 3;
+                    if (u && r) rot = 0f;
+                    else if (u && l) rot = 90f;
+                    else if (d && l) rot = 180f;
+                    else rot = 270f;
+                }
+            } else if (count == 3) {
+                idx = 4;
+                if (!l) rot = 0f;
+                else if (!d) rot = 90f;
+                else if (!r) rot = 180f;
+                else rot = 270f;
+            } else {
+                idx = 5; rot = 0f;
+            }
+
+            Draw.rect(trenchRegions[idx], x, y, rot);
+        }
+
         public int hitsRemaining = maxDirectHits;
 
         public void registerDirectHit() {
