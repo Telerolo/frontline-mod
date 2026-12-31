@@ -171,24 +171,6 @@ public class TrenchBlock extends Block {
         }
 
         @Override
-        public void draw() {
-            Draw.z(Layer.floor + 0.6f);
-
-            Draw.color(hitsRemaining < maxDirectHits ? Color.valueOf("4a382b") : Color.valueOf("5c4636"));
-            Fill.rect(x, y, 7.6f, 7.6f);
-
-            Draw.color(Color.valueOf("261d17"));
-            Fill.rect(x, y, 5.2f, 5.2f);
-
-            if (hitsRemaining < maxDirectHits) {
-                Draw.color(Color.valueOf("ff6b4a"), 0.8f);
-                Lines.stroke(1f);
-                Lines.line(x - 3f, y - 3f, x + 3f, y + 3f);
-            }
-            Draw.reset();
-        }
-
-        @Override
         public void write(Writes write) {
             super.write(write);
             write.i(hitsRemaining);
