@@ -1,0 +1,8 @@
+displayName: "Frontline: Infantry & Armor"
+name: "frontline-mod"
+author: "Telerolo"
+main: "frontline.FrontlineMod"
+description: "Тактическая переработка: пехота в окопах, бронетехника, ПТР, турели с расчётом и навесная артиллерия по сетке."
+version: "0.1.1"
+minGameVersion: 154
+java: true

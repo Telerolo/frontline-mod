@@ -1,0 +1,40 @@
+name: Build Mindustry Mod
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK (for d8)
+        uses: android-actions/setup-android@v3
+
+      - name: Add build-tools (d8) to PATH
+        run: |
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
+          echo "$BUILD_TOOLS" >> $GITHUB_PATH
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build universal JAR (Desktop + Android)
+        run: gradle deploy
+
+      - name: Upload compiled mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontline-mod-jar
+          path: build/libs/frontline-mod.jar
