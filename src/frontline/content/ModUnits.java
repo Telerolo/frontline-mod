@@ -69,7 +69,7 @@ public class ModUnits {
             top = false;
             reload = 110f;
             inaccuracy = 1f;
-            shootSound = Sounds.shootBig;
+            shootSound = Sounds.explosion;
             bullet = new DirectBulletType(14f, 25f) {{
                 useSplitDamage = true;
                 vehicleDamage = 25f;
@@ -141,7 +141,7 @@ public class ModUnits {
             rotateSpeed = 3.5f;
             reload = reloadTicks;
             recoil = 2.5f;
-            shootSound = Sounds.shootBig;
+            shootSound = Sounds.explosion;
             bullet = new DirectBulletType(bulletSpeed, damage) {{
                 width = 8f;
                 height = 13f;
