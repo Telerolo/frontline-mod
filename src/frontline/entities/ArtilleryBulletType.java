@@ -105,12 +105,13 @@ public class ArtilleryBulletType extends BasicBulletType {
         hitSound.at(centerX, centerY, hitSoundPitch, hitSoundVolume);
 
         Tile centerTile = Vars.world.tile(cx, cy);
-        boolean directHitOnTrench = false;
+        boolean hitTrenchTemp = false;
         if (centerTile != null && centerTile.build instanceof TrenchBlock.TrenchBuild trench) {
-            directHitOnTrench = true;
+            hitTrenchTemp = true;
             trench.registerDirectHit();
         }
 
+        final boolean directHitOnTrench = hitTrenchTemp;
         float halfPx = (blastHalfExtent + 0.5f) * Vars.tilesize;
         float minX = centerX - halfPx;
         float minY = centerY - halfPx;
