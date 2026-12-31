@@ -34,12 +34,17 @@ public class LoSHelper {
         infantryTypes.clear();
         vehicleTypes.clear();
 
-        infantryTypes.addAll(UnitTypes.dagger, UnitTypes.mace, UnitTypes.fortress);
+        infantryTypes.add(UnitTypes.dagger);
+        infantryTypes.add(UnitTypes.mace);
+        infantryTypes.add(UnitTypes.fortress);
 
-        vehicleTypes.addAll(
-            UnitTypes.crawler, UnitTypes.atrax, UnitTypes.spiroct,
-            UnitTypes.nova, UnitTypes.pulsar, UnitTypes.quasar, UnitTypes.vela
-        );
+        vehicleTypes.add(UnitTypes.crawler);
+        vehicleTypes.add(UnitTypes.atrax);
+        vehicleTypes.add(UnitTypes.spiroct);
+        vehicleTypes.add(UnitTypes.nova);
+        vehicleTypes.add(UnitTypes.pulsar);
+        vehicleTypes.add(UnitTypes.quasar);
+        vehicleTypes.add(UnitTypes.vela);
     }
 
     public static boolean isInfantry(@Nullable Unit unit) {
