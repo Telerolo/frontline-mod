@@ -48,6 +48,7 @@ public class SpriteLoader {
     private static void applyTank(UnitType u, String hullName, String turretName, float rotSpeed, float recoil) {
         u.faceTarget = false;
         setBody(u, hullName);
+        hideLegs(u);
 
         if (u.weapons.size > 0 && Core.atlas.has(P + turretName)) {
             Weapon main = u.weapons.first();
@@ -65,7 +66,20 @@ public class SpriteLoader {
 
     private static void applySpg(UnitType u, String spriteName) {
         setBody(u, spriteName);
+        hideLegs(u);
         hideWeapons(u);
+    }
+
+    private static void hideLegs(UnitType u) {
+        if (Core.atlas.has(P + "empty")) {
+            TextureRegion empty = Core.atlas.find(P + "empty");
+            u.legRegion = empty;
+            u.baseRegion = empty;
+            u.jointRegion = empty;
+            u.baseJointRegion = empty;
+            u.footRegion = empty;
+            u.legBaseRegion = empty;
+        }
     }
 
     private static void setBody(UnitType u, String spriteName) {
