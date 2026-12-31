@@ -76,6 +76,7 @@ public class SpriteLoader {
             u.uiIcon = r;
             if (Core.atlas.has(P + "empty")) {
                 u.outlineRegion = Core.atlas.find(P + "empty");
+                u.cellRegion = Core.atlas.find(P + "empty");
             }
         }
     }
