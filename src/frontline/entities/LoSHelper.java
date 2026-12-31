@@ -88,7 +88,7 @@ public class LoSHelper {
     public static boolean hasCachedLoS(Unit shooter, Teamc target) {
         if (shooter == null || target == null) return false;
 
-        int targetId = target instanceof Entityc e ? e.id() : -1;
+        int targetId = target.id();
         CacheEntry entry = losCache.get(shooter.id);
 
         if (entry != null && entry.targetId == targetId && Time.time < entry.expireTime) {

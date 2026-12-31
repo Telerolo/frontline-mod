@@ -3,7 +3,7 @@ package frontline.entities;
 import arc.graphics.Color;
 import arc.graphics.g2d.Draw;
 import arc.math.Mathf;
-import arc.math.geom.GridPoint2;
+import arc.math.geom.Point2;
 import arc.struct.ObjectSet;
 import frontline.world.TrenchBlock;
 import mindustry.Vars;
@@ -67,7 +67,7 @@ public class ArtilleryBulletType extends BasicBulletType {
 
         b.vel.trns(angle, speed);
         b.lifetime = Math.max(1f, dist / Math.max(0.01f, speed));
-        b.data = new GridPoint2(tx, ty);
+        b.data = new Point2(tx, ty);
     }
 
     @Override
@@ -90,9 +90,9 @@ public class ArtilleryBulletType extends BasicBulletType {
 
     @Override
     public void despawned(Bullet b) {
-        GridPoint2 targetTile = b.data instanceof GridPoint2 gp
+        Point2 targetTile = b.data instanceof Point2 gp
             ? gp
-            : new GridPoint2(World.toTile(b.x), World.toTile(b.y));
+            : new Point2(World.toTile(b.x), World.toTile(b.y));
 
         explodeOnGrid(b, targetTile.x, targetTile.y);
     }

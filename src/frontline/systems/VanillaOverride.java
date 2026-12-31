@@ -66,7 +66,7 @@ public class VanillaOverride {
     private static void replaceConsumeItems(Block block, ItemStack[] newItems) {
         for (Consume c : block.consumers) {
             if (c instanceof ConsumeItems ci) {
-                ci.items = newItems;
+                block.removeConsumer(c); block.consumeItems(newItems); break;
             }
         }
         if (block.itemFilter != null) {
