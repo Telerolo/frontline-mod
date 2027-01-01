@@ -33,7 +33,7 @@ public class ModUnits {
         rifleman.range = 40f * 8f;
         rifleman.maxRange = 40f * 8f;
         rifleman.fogRadius = 45f;
-        rifleman.aiController = FrontlineGroundAI::new;
+        attachLineOfSightAI(rifleman);
         rifleman.weapons.clear();
         rifleman.weapons.add(new Weapon("frontline-rifle") {{
             x = 2.5f;
@@ -60,7 +60,7 @@ public class ModUnits {
         antiTank.range = 50f * 8f;
         antiTank.maxRange = 50f * 8f;
         antiTank.fogRadius = 55f;
-        antiTank.aiController = FrontlineGroundAI::new;
+        attachLineOfSightAI(antiTank);
         antiTank.weapons.clear();
         antiTank.weapons.add(new Weapon("frontline-atr") {{
             x = 2.5f;
@@ -92,7 +92,7 @@ public class ModUnits {
         assault.range = 40f * 8f;
         assault.maxRange = 40f * 8f;
         assault.fogRadius = 45f;
-        assault.aiController = FrontlineGroundAI::new;
+        attachLineOfSightAI(assault);
         assault.weapons.clear();
         assault.weapons.add(new Weapon("frontline-smg") {{
             x = 2.5f;
@@ -127,10 +127,12 @@ public class ModUnits {
         unit.speed = speed;
         unit.hitSize = hitSize;
         unit.canBoost = false;
+        unit.allowLegStep = false;
+        unit.hovering = false;
         unit.range = rangeTiles * 8f;
         unit.maxRange = rangeTiles * 8f;
         unit.fogRadius = fogTiles;
-        unit.aiController = FrontlineGroundAI::new;
+        attachLineOfSightAI(unit);
         unit.weapons.clear();
         unit.weapons.add(new Weapon("frontline-tank-cannon") {{
             x = 0f;

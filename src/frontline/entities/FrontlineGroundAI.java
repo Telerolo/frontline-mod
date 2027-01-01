@@ -16,6 +16,24 @@ public class FrontlineGroundAI extends GroundAI {
     }
 
     @Override
+    public Teamc target(float x, float y, float range, boolean air, boolean ground) {
+        return findMainTarget(x, y, range, air, ground);
+    }
+
+    @Override
+    public Teamc findTarget(float x, float y, float range, boolean air, boolean ground) {
+        return findMainTarget(x, y, range, air, ground);
+    }
+
+    @Override
+    public void updateWeapons() {
+        if (target != null && !LoSHelper.hasCachedLoS(unit, target)) {
+            target = null;
+        }
+        super.updateWeapons();
+    }
+
+    @Override
     public boolean shouldShoot() {
         return target != null && LoSHelper.hasCachedLoS(unit, target);
     }
