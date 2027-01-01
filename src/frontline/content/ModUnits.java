@@ -111,6 +111,14 @@ public class ModUnits {
         }});
     }
 
+    private static void attachLineOfSightAI(UnitType u) {
+        u.aiController = FrontlineGroundAI::new;
+        var prev = u.controller;
+        u.controller = unit -> (prev.get(unit) instanceof mindustry.ai.types.CommandAI)
+            ? new frontline.entities.FrontlineCommandAI()
+            : new FrontlineGroundAI();
+    }
+
     private static void configureTanks() {
         setupTank(UnitTypes.crawler, 50f, 6f, 0.85f, 11f, 45f, 50f, 75f, 8f, 12f, 2.5f);
         setupTank(UnitTypes.atrax, 100f, 9f, 0.65f, 14f, 50f, 55f, 95f, 7.5f, 22f, 2.8f);
