@@ -7,7 +7,7 @@ import mindustry.gen.Teamc;
 public class FrontlineCommandAI extends CommandAI {
 
     @Override
-    public Teamc target(float x, float y, float range, boolean air, boolean ground) {
+    public Teamc findMainTarget(float x, float y, float range, boolean air, boolean ground) {
         return Units.closestTarget(
             unit.team, x, y, range,
             u -> u.type.targetable && (u.isFlying() ? air : ground) && LoSHelper.hasLineOfSight(unit, u),
@@ -16,16 +16,29 @@ public class FrontlineCommandAI extends CommandAI {
     }
 
     @Override
+    public Teamc target(float x, float y, float range, boolean air, boolean ground) {
+        return findMainTarget(x, y, range, air, ground);
+    }
+
+    @Override
     public Teamc findTarget(float x, float y, float range, boolean air, boolean ground) {
-        return target(x, y, range, air, ground);
+        return findMainTarget(x, y, range, air, ground);
     }
 
     @Override
     public void updateWeapons() {
+        Teamc savedAttack = attackTarget;
+        if (attackTarget != null && !LoSHelper.hasCachedLoS(unit, attackTarget)) {
+            attackTarget = null;
+        }
         if (target != null && !LoSHelper.hasCachedLoS(unit, target)) {
             target = null;
         }
-        super.updateWeapons();
+        try {
+            super.updateWeapons();
+        } finally {
+            attackTarget = savedAttack;
+        }
     }
 
     @Override

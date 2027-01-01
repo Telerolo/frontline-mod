@@ -135,8 +135,10 @@ public class ModUnits {
         unit.speed = speed;
         unit.hitSize = hitSize;
         unit.canBoost = false;
+        unit.constructor = UnitTypes.crawler.constructor;
         unit.allowLegStep = false;
         unit.hovering = false;
+        unit.legCount = 0;
         unit.range = rangeTiles * 8f;
         unit.maxRange = rangeTiles * 8f;
         unit.fogRadius = fogTiles;
